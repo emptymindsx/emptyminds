@@ -61,10 +61,14 @@ nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
 .tag{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:4px 14px;font-size:15px;margin-bottom:20px}
 .card p{color:var(--soft)}
 .card ul{padding-left:20px;margin:0 0 28px;color:var(--soft)}
-.card.soon{position:relative}
-.card.soon .blur{filter:blur(14px);user-select:none;pointer-events:none;display:contents}
+.card.soon{position:relative;display:block}
+.card.soon .blur{display:grid;grid-template-columns:1.2fr 1fr;filter:blur(16px);transition:filter .45s;user-select:none}
+.card.soon:hover .blur,.card.soon:focus .blur{filter:none}
+.card.soon:hover .veil,.card.soon:focus .veil{opacity:0}
 .card.soon .art{background:#fff;color:var(--ink)}
-.veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-.03em;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-.03em;background:rgba(17,17,17,.6);z-index:2;pointer-events:none;transition:opacity .45s}
+.dot{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:2px solid #111;pointer-events:none;z-index:100;opacity:0;transition:opacity .3s}
+@media (pointer:coarse){.dot{display:none}}
 
 #minds{background:var(--blue)}
 .people{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -81,7 +85,7 @@ footer{margin-top:96px;display:flex;justify-content:space-between;gap:16px;flex-
 section{padding:84px 0}
 nav ul{gap:16px;font-size:14px}
 nav ul li:nth-child(n+4){display:none}
-#story .cols,.row,#products .card,.people{grid-template-columns:1fr}
+#story .cols,.row,#products .card,.card.soon .blur,.people{grid-template-columns:1fr}
 .card .body{padding:30px}
 .card .art{min-height:200px}
 }
@@ -126,7 +130,7 @@ nav ul li:nth-child(n+4){display:none}
 <span class="btn solid" aria-disabled="true">Play Store link coming soon</span></div>
 <div class="art" aria-hidden="true">GP</div>
 </article>
-<article class="card soon" aria-label="Next product, coming soon">
+<article class="card soon" tabindex="0" aria-label="Next product, coming soon">
 <div class="blur" aria-hidden="true"><div class="body"><span class="tag">In the works</span><h3>Something new</h3><p>Another idea from the late-night notebook, taking shape right now.</p><ul><li>Hidden feature</li><li>Hidden feature</li></ul></div><div class="art">?</div></div>
 <div class="veil">Coming soon</div>
 </article>
@@ -140,9 +144,20 @@ nav ul li:nth-child(n+4){display:none}
 </div></div></section>
 
 <section id="contact"><div class="wrap">
-<h2>Reach out to us</h2>
+<h2>Got a problem worth solving?</h2>
 <a class="mail" href="mailto:emptymindsx@gmail.com">emptymindsx@gmail.com</a>
-<footer><span>© 2026 EmptyMinds</span><span>Made by two curious engineers.</span></footer>
+<footer><span>© 2026 EmptyMinds</span><span>Made by two curious students.</span></footer>
 </div></section>
+<div class="dot" id="dot" aria-hidden="true"></div>
+<script>
+(function(){var d=document.getElementById('dot');if(!d||matchMedia('(pointer:coarse)').matches)return;
+var x=0,y=0,tx=0,ty=0,sc=1,ts=1,on=false,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;if(!on){x=tx;y=ty;on=true;d.style.opacity=1}
+ts=e.target.closest&&e.target.closest('a,.btn,.card.soon')?2.6:1});
+document.addEventListener('mouseleave',function(){d.style.opacity=0;on=false});
+(function f(){var k=rm?1:.22;x+=(tx-x)*k;y+=(ty-y)*k;sc+=(ts-sc)*.2;
+d.style.transform='translate('+x+'px,'+y+'px) scale('+sc+')';requestAnimationFrame(f)})();
+})();
+</script>
 </body>
 </html>
